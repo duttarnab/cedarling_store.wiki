@@ -1,0 +1,1 @@
+Gluu Flex Admin UI uses [Cedarling](https://docs.jans.io/stable/cedarling) for access control.
