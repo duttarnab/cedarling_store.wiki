@@ -1,1 +1,1 @@
-Gluu Flex Admin UI uses [Cedarling](https://docs.jans.io/stable/cedarling) for access control.
+Gluu Flex Admin UI uses [Cedarling's](https://docs.jans.io/stable/cedarling) [Token-Based Access Control (TBAC)](https://docs.jans.io/stable/cedarling/#token-based-access-control-tbac-v-application-asserted-identity) for access control. 
