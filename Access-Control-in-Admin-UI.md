@@ -144,5 +144,15 @@ permit (
 );
 ```
 
+Below policy gives the users with role **auditor** the **Read**, **Write** and **Delete** access to only the **Clients** feature of Admin UI.
+
 ```
+@id("AuditorCanManageClients")
+permit (
+  principal in Gluu::Flex::AdminUI::Role::"auditor",
+  action in [Gluu::Flex::AdminUI::Action::"read",
+  Gluu::Flex::AdminUI::Action::"write",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource in Gluu::Flex::AdminUI::Resources::Features::"Clients"
+);
 ```
