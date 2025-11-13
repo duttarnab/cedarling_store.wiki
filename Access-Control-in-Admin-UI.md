@@ -2,8 +2,115 @@ The role of the user logged-in to Gluu Flex Admin UI decides if the user will ha
 
 ## Admin UI Features (Resources)
 
-The Admin UI features are categorised into following parent 
-Below are the Admin UI resources with parent group and sub resources.
+The Admin UI features (or resources) are categorised into following parent groups. This categorization is done for resource grouping in cedar policies used for governing the authorization decision taken by Cedarling.
+
+- System and monitoring
+  - Dashboard
+  - Health
+  - License
+  - MAU
+  - Settings
+  - Security
+  - Webhooks
+  - Assests
+  - AuditLogs
+- AuthServer and configuration
+  - Clients
+  - Scopes
+  - Keys
+  - AuthServerProperties
+  - Logging
+  - SSA
+  - Authn
+  - ConfigAPIPropeties
+  - Sesisons
+- Identity and Access
+  - Users
+  - Scripts
+  - UserClaims
+- Service
+  - Cache
+  - Persistance
+  - SMTP
+  - SCIM
+  - FIDO
+  - SAML
+  - Lock
+
+In the Policy Store we use [default_entities](https://docs.jans.io/stable/cedarling/cedarling-policy-store/#default-entities) to map the parent group with the sub features. For e.g. here we are showing the default entity json to map the features under `System and monitoring` parent group.
+
+```json
+{
+	"1694c954f8d9": {
+		"uid": {
+			"type": "Gluu::Flex::AdminUI::Resources::Features",
+			"id": "Dashboard"
+		},
+		"attrs": {},
+		"parents": [
+			{
+				"type": "Gluu::Flex::AdminUI::Resources::ParentResource",
+				"id": "SystemAndMonitoring"
+			}
+		]
+	},
+	"2694c954f8d8": {
+		"uid": {
+			"type": "Gluu::Flex::AdminUI::Resources::Features",
+			"id": "License"
+		},
+		"attrs": {},
+		"parents": [
+			{
+				"type": "Gluu::Flex::AdminUI::Resources::ParentResource",
+				"id": "SystemAndMonitoring"
+			}
+		]
+	},
+	"3694c954f8d7": {
+		"uid": {
+			"type": "Gluu::Flex::AdminUI::Resources::Features",
+			"id": "MAU"
+		},
+		"attrs": {},
+		"parents": [
+			{
+				"type": "Gluu::Flex::AdminUI::Resources::ParentResource",
+				"id": "SystemAndMonitoring"
+			}
+		]
+	},
+	"4694c954f8d6": {
+		"uid": {
+			"type": "Gluu::Flex::AdminUI::Resources::Features",
+			"id": "Security"
+		},
+		"attrs": {},
+		"parents": [
+			{
+				"type": "Gluu::Flex::AdminUI::Resources::ParentResource",
+				"id": "SystemAndMonitoring"
+			}
+		]
+	},
+	"6494c954f8d6": {
+		"uid": {
+			"type": "Gluu::Flex::AdminUI::Resources::Features",
+			"id": "Settings"
+		},
+		"attrs": {},
+		"parents": [
+			{
+				"type": "Gluu::Flex::AdminUI::Resources::ParentResource",
+				"id": "SystemAndMonitoring"
+			}
+		]
+	},
+...
+}
+```
+
+ 
 
 
 
