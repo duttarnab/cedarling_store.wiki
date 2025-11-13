@@ -118,9 +118,9 @@ After installation Admin UI uses a default Policy Store for access control on GU
 
 The Cedar policies in the Policy Store empowers the administrator with following:
 
-### To govern the access control in Admin UI
+### Govern the access control in Admin UI
 
-The Cedar policies are rules which decides if the logged in user can perform Read, Write or Delete action on a feature or not. For e.g the below policy allows the user with role **admin** to perform **Read**, **Write** or **Delete** actions on all the features under the parent group **AuthServerAndConfiguration**. 
+The Cedar policies are rules which decides if the logged in user can perform Read, Write or Delete action on a feature or not. By writing the appropriate cedar policies the administrator can manage access control in Admin UI For e.g the below policy allows the user with role **admin** to perform **Read**, **Write** or **Delete** actions on all the features under the parent group **AuthServerAndConfiguration**. 
 
 ```
 @id("AdminCanManageAuthServerConfiguration")
@@ -128,11 +128,21 @@ permit (
   principal in Gluu::Flex::AdminUI::Role::"admin",
   action in [Gluu::Flex::AdminUI::Action::"read",
   Gluu::Flex::AdminUI::Action::"write",
-  Gluu::Flex::AdminUI::Action::"delete"],
+b  Gluu::Flex::AdminUI::Action::"delete"],
   resource in Gluu::Flex::AdminUI::Resources::ParentResource::"AuthServerAndConfiguration"
 );
 ```
 
+Below policy gives the users with role **viewer** the **Read** access to all the features under the **IdentityAndAccess** parent group.
+
+```
+@id("ViewerCanViewUserIdentityAndAccess")
+permit (
+  principal in Gluu::Flex::AdminUI::Role::"viewer",
+  action in Gluu::Flex::AdminUI::Action::"read",
+  resource in Gluu::Flex::AdminUI::Resources::ParentResource::"IdentityAndAccess"
+);
 ```
 
+```
 ```
