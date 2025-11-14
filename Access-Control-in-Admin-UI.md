@@ -156,3 +156,8 @@ permit (
   resource in Gluu::Flex::AdminUI::Resources::Features::"Clients"
 );
 ```
+
+### Adding new Roles in for Admin UI
+
+To add new Admin UI Roles, the administrator just need to introduce the policies associated with those roles in the Policy Store. On saving the Policy Store the Admin UI parses it and aggregates the roles and role-to-scope mapping. The aggregated data is saved into the persistence.  
+
