@@ -160,4 +160,30 @@ permit (
 ### Adding new Roles in for Admin UI
 
 To add new Admin UI Roles, the administrator just need to introduce the policies associated with those roles in the Policy Store. On saving the Policy Store the Admin UI parses it and aggregates the roles and role-to-scope mapping. The aggregated data is saved into the persistence.  
+Admin
 
+### Writing policies for Admin UI
+
+The principal element in a [Cedar policy](https://docs.cedarpolicy.com/) represents a user, service, or other identity that can make a request to perform an action on a resource in your application. Taking example of a sample policy: The logged-in user with **admin** role can manage **Auth Server And its Configuration**.
+
+
+```
+@id("AdminCanManageAuthServerConfiguration")
+permit (
+  principal in Gluu::Flex::AdminUI::Role::"admin",
+  action in [Gluu::Flex::AdminUI::Action::"read",
+  Gluu::Flex::AdminUI::Action::"write",
+  Gluu::Flex::AdminUI::Action::"delete"],
+  resource in Gluu::Flex::AdminUI::Resources::ParentResource::"AuthServerAndConfiguration"
+);
+``
+
+We are using the administrator's role as principal while writing the policies for Admin UI. Here `Gluu::Flex::AdminUI::` is the namespace in cedar schema where the `Role` entity resides. The **admin** surrounded by inverted commas is the Entity Id of the **Role** entity and is basically the role name. 
+
+In this policy, we are allowing **Read**, **Write** and **Delete** actions on the resource so we have `action in [Gluu::Flex::AdminUI::Action::"read", Gluu::Flex::AdminUI::Action::"write", Gluu::Flex::AdminUI::Action::"delete"]`. The `Gluu::Flex::AdminUI::` is the namespace and `Action` represents the action entity.
+
+As we have categorised Admin UI features (or resources) into the parent groups, `resource in Gluu::Flex::AdminUI::Resources::ParentResource::"AuthServerAndConfiguration"` allows the user with role **admin** to perform all **Read**, **Write** and **Delete** actions on all the features under **AuthServerAndConfiguration** parent group. Here `Gluu::Flex::AdminUI::Resources::` is the namespace where **ParentResource** entity resides. The **ParentResource** entity represents the parent group.
+
+
+
+The **Read**, **Write** and **Delete** actions are allowed  
