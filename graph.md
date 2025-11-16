@@ -48,21 +48,26 @@ graph TB
 
 C4Context
     title Access Control in Gluu Flex Admin UI
-    Enterprise_Boundary(b0, "Gluu Flex") {
+    Enterprise_Boundary(flex, "Gluu Flex") {
 
         Container(JansAuthServer, "Janssen Authentication Server", "Authentication Server and OpenID Provider.")
-        System_Boundary(ConfigApi, "Config Api", "Config Api", "REST Application to manage configuration and other properties of Jans Auth Server.") {
-                System(AdminUIBackend, "Admin UI Backend", "The backend used by Admin UI Web application")
+
+        Deployment_Node(ConfigApi, "Config Api", "Config Api", "REST Application to manage configuration and other properties of Jans Auth Server.") {
+                Component(AdminUIBackend, "Admin UI Backend", "The backend used by Admin UI")
 
             }
-        Container(AdminUI, "Admin UI", "Web Application using Config Api to manage configuration and other properties of Jans Auth Server.")
+        Deployment_Node(AdminUI, "Admin UI", "Web Application using Config Api to manage configuration and other properties of Jans Auth Server.") {
+            Component(Cedarling, "Cedarling", "PDP")
+
+        }
+
         SystemDb(Persistence, "Jans Persistence", "Persistence used by Jans Auth Server.")
         Component(PolicyStore, "Default Policy Store", "Default Policy Store JSON File.")
 
     }
 
     System_Boundary(AgamaLab, "Agama Lab", "Config Api", "Multi featured web application.") {
-                System(PolicyDesigner, "PolicyDesigner", "Policy Designer for Cedarling")
+                Component(PolicyDesigner, "PolicyDesigner", "Policy Designer for Cedarling")
 
             }
 
@@ -70,5 +75,6 @@ C4Context
             Component(PolicyStoreProject, "Policy Store Project", "GitHub repository for storing remote Policy Stores")
 
         }
+
     
 ```
