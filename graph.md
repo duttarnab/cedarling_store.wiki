@@ -47,36 +47,28 @@ graph TB
 ```mermaid
 
 C4Context
-    title System Context diagram for Internet Banking System
-    Enterprise_Boundary(b0, "BankBoundary0") {
-        Person(customerA, "Banking Customer A", "A customer of the bank, with personal bank accounts.")
-        Person(customerB, "Banking Customer B")
-        Person_Ext(customerC, "Banking Customer C", "desc")
+    title Access Control in Gluu Flex Admin UI
+    Enterprise_Boundary(b0, "Gluu Flex") {
 
-        Person(customerD, "Banking Customer D", "A customer of the bank, <br/> with personal bank accounts.")
+        Container(JansAuthServer, "Janssen Authentication Server", "Authentication Server and OpenID Provider.")
+        System_Boundary(ConfigApi, "Config Api", "Config Api", "REST Application to manage configuration and other properties of Jans Auth Server.") {
+                System(AdminUIBackend, "Admin UI Backend", "The backend used by Admin UI Web application")
 
-        System(SystemAA, "Internet Banking System", "Allows customers to view information about their bank accounts, and make payments.")
-
-        Enterprise_Boundary(b1, "BankBoundary") {
-            SystemDb_Ext(SystemE, "Mainframe Banking System", "Stores all of the core banking information about customers, accounts, transactions, etc.")
-
-            System_Boundary(b2, "BankBoundary2") {
-                System(SystemA, "Banking System A")
-                System(SystemB, "Banking System B", "A system of the bank, with personal bank accounts. next line.")
             }
+        Container(AdminUI, "Admin UI", "Web Application using Config Api to manage configuration and other properties of Jans Auth Server.")
+        SystemDb(Persistence, "Jans Persistence", "Persistence used by Jans Auth Server.")
+        Component(PolicyStore, "Default Policy Store", "Default Policy Store JSON File.")
 
-            System_Ext(SystemC, "E-mail system", "The internal Microsoft Exchange e-mail system.")
-            SystemDb(SystemD, "Banking System D Database", "A system of the bank, with personal bank accounts.")
-
-            Boundary(b3, "BankBoundary3", "boundary") {
-                SystemQueue(SystemF, "Banking System F Queue", "A system of the bank.")
-                SystemQueue_Ext(SystemG, "Banking System G Queue", "A system of the bank, with personal bank accounts.")
-            }
-        }
     }
 
-    BiRel(customerA, SystemAA, "Uses")
-    BiRel(SystemAA, SystemE, "Uses")
-    Rel(SystemAA, SystemC, "Sends e-mails", "SMTP")
-    Rel(SystemC, customerA, "Sends e-mails to")
+    System_Boundary(AgamaLab, "Agama Lab", "Config Api", "Multi featured web application.") {
+                System(PolicyDesigner, "PolicyDesigner", "Policy Designer for Cedarling")
+
+            }
+
+    System_Boundary(GitHub, "GitHub") {
+            Component(PolicyStoreProject, "Policy Store Project", "GitHub repository for storing remote Policy Stores")
+
+        }
+    
 ```
