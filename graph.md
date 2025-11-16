@@ -1,4 +1,5 @@
 ```mermaid
+C4Context
     title Access Control in Gluu Flex Admin UI
     Enterprise_Boundary(flex, "Gluu Flex") {
 
@@ -26,9 +27,6 @@
     System_Boundary(GitHub, "GitHub") {
             Component(PolicyStoreProject, "Policy Store Project", "GitHub repository for storing remote Policy Stores")
 
-        }
-
-    BiRel(AdminUI, AdminUIBackend, "Request for Policy Store")
-    Rel(AdminUIBackend, PolicyStore, "Use default Policy Store if remote Policy Store URL not configured")
-    Rel(AdminUIBackend, PolicyStoreProject, "Use remote Policy Store if remote Policy Store URL is configured")
+     }
+    Rel(flex, AgamaLab, "Request for Policy Store")
 ```
