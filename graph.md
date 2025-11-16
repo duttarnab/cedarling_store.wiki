@@ -30,7 +30,7 @@ C4Context
     Rel(AdminUIBackend, PolicyStore, "Use default Policy Store if <br>remote Policy Store URL not configured")
     Rel(AdminUIBackend, PolicyStoreProject, "Use remote Policy Store if <br> remote Policy Store URL is configured")
     Rel(AdminUIBackend, Cedarling, "Request Policy Store for initialization")
-    Rel(PolicyDesigner, PolicyStoreProject, "Save Policy Store project to GitHub")
-    Rel(Frontend, Cedarling, "Check user permissions\nfor UI features and actions", "TBAC Authorization")
+    Rel(PolicyDesigner, PolicyStoreProject, "<br><br><br><br><br><br><br><br><br>Save Policy Store project to GitHub")
+    Rel(Frontend, Cedarling, "Check user permissions<br>for UI features and actions", "TBAC Authorization")
 
 ```
