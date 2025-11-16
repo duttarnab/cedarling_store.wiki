@@ -5,8 +5,6 @@ C4Context
     Enterprise_Boundary(flex, "Gluu Flex") {
         Container(JansAuthServer, "Janssen Authentication Server", "Auth Server and OpenID Provider")
         
-        ContainerDb(Persistence, "Jans Persistence", "Persistence used by Jans Auth Server")
-        
         Container_Boundary(ConfigApiBoundary, "Config API") {
             Container(AdminUIBackend, "Admin UI Backend", "The backend used by Admin UI")
         }
@@ -29,8 +27,8 @@ C4Context
 
     Rel(AdminUIBackend, PolicyStore, "Use default Policy Store if <br>remote Policy Store URL not configured")
     Rel(AdminUIBackend, PolicyStoreProject, "Use remote Policy Store if <br> remote Policy Store URL is configured")
-    Rel(AdminUIBackend, Cedarling, "Request Policy Store for initialization")
-    Rel(PolicyDesigner, PolicyStoreProject, "<br><br><br><br><br><br><br><br><br>Save Policy Store project to GitHub")
+    Rel(AdminUIBackend, Cedarling, "Request Policy <br>Store for initialization")
+    Rel(PolicyDesigner, PolicyStoreProject, "Save Policy Store project to GitHub")
     Rel(Frontend, Cedarling, "Check user permissions<br>for UI features and actions", "TBAC Authorization")
 
 ```
