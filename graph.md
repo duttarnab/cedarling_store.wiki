@@ -13,6 +13,7 @@ C4Context
         
         Container_Boundary(AdminUIBoundary, "Admin UI") {
             Container(Cedarling, "Cedarling", "PDP")
+            Container(Frontend, "Admin UI Frontend", "Web Interface")
         }
         
         ContainerDb(PolicyStore, "Default Policy Store", "Default Policy Store JSON File")
@@ -26,10 +27,10 @@ C4Context
         ContainerDb(PolicyStoreProject, "Policy Store Project", "GitHub repository for storing remote Policy Stores")
     }
 
-       Rel(AdminUIBackend, PolicyStore, "Use default Policy Store if remote Policy Store URL not configured")
-    Rel(AdminUIBackend, PolicyStoreProject, "Use remote Policy Store if remote Policy Store URL is configured")
-    Rel(AdminUIBackend, Cedarling, "Request authorization decisions")
-    Rel(Cedarling, PolicyStore, "Read policies for authorization")
-    Rel(Cedarling, PolicyStoreProject, "Read policies for authorization")
-    Rel(PolicyDesigner, PolicyStoreProject, "Manage and update policies")
+    Rel(AdminUIBackend, PolicyStore, "Use default Policy Store if <br>remote Policy Store URL not configured")
+    Rel(AdminUIBackend, PolicyStoreProject, "Use remote Policy Store if <br> remote Policy Store URL is configured")
+    Rel(AdminUIBackend, Cedarling, "Request Policy Store for initialization")
+    Rel(PolicyDesigner, PolicyStoreProject, "Save Policy Store project to GitHub")
+    Rel(Frontend, Cedarling, "Check user permissions\nfor UI features and actions", "TBAC Authorization")
+
 ```
