@@ -1,34 +1,31 @@
 ```mermaid
-C4Context
-    title Access Control in Gluu Flex Admin UI
+sequenceDiagram
+    title Simple MCP Workflow
+    participant User
+    participant Host as Host Application (e.g., Claude Desktop, Cursor)
+    participant Client as MCP Client
+    participant Server as MCP Server
+    participant Ext as External System/Tool
 
-    Enterprise_Boundary(flex, "Gluu Flex") {
-        Container(JansAuthServer, "Janssen Authentication Server", "Auth Server and OpenID Provider")
-        
-        Container_Boundary(ConfigApiBoundary, "Config API") {
-            Container(AdminUIBackend, "Admin UI Backend", "The backend used by Admin UI")
-        }
-        
-        Container_Boundary(AdminUIBoundary, "Admin UI") {
-            Container(Cedarling, "Cedarling", "PDP")
-            Container(Frontend, "Admin UI Frontend", "Web Interface")
-        }
-        
-        ContainerDb(PolicyStore, "Default Policy Store", "Default Policy Store JSON File")
-    }
+    User -->> Host: User prompt/request
+    Host ->> Client: Forward request to MCP client
+    Note over Host,Client: Client embeds tool schema into LLM system prompt
 
-    Enterprise_Boundary(AgamaLab, "Agama Lab") {
-        Container(PolicyDesigner, "Policy Designer", "Policy Designer for Cedarling")
-    }
+    activate Client
+    Client ->> Server: (tools/list) Discover available actions
+    Server -->> Client: Return list of tools (name, description, schema)
+    deactivate Client
 
-    Enterprise_Boundary(GitHub, "GitHub") {
-        ContainerDb(PolicyStoreProject, "Policy Store Project", "GitHub repository for storing remote Policy Stores")
-    }
+    Note over Client, Server: LLM decides which tool to use and generates structured call
 
-    Rel(AdminUIBackend, PolicyStore, "Use default Policy Store if <br>remote Policy Store URL not configured")
-    Rel(AdminUIBackend, PolicyStoreProject, "Use remote Policy Store if <br> remote Policy Store URL is configured")
-    Rel(AdminUIBackend, Cedarling, "Request Policy <br>Store for initialization")
-    Rel(PolicyDesigner, PolicyStoreProject, "Save Policy Store project to GitHub")
-    Rel(Frontend, Cedarling, "Check user permissions<br>for UI features and actions", "TBAC Authorization")
+    activate Client
+    Client ->> Server: (tools/call) Invoke a specific tool with arguments
+    Server ->> Ext: Delegate task to an external system (e.g., File system, Database)
+    activate Server
+    Ext -->> Server: Return result of the action
+    deactivate Server
+    Server -->> Client: Return result to the client
 
+    deactivate Client
+    Host -->> User: Provide enhanced AI response
 ```
